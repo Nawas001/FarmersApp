@@ -1,0 +1,20 @@
+<div class="forum-container">
+    <div class="forum-header">
+        <h2>👨‍🌾 Farmer Community Forum</h2>
+        <button class="add-post-btn" (click)="addPost()">+ New Post</button>
+    </div>
+
+    <div class="posts-list">
+        <div class="post-card" *ngFor="let post of posts">
+            <div class="post-header">
+                <span class="author">{{ post.author }}</span>
+                <span class="date">{{ post.date }}</span>
+            </div>
+            <p class="post-content">{{ post.content }}</p>
+            <div class="post-actions">
+                <button>Like</button>
+                <button>Reply</button>
+            </div>
+        </div>
+    </div>
+</div>

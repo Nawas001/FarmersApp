@@ -1,0 +1,66 @@
+<div class="dashboard-container">
+  <h2>Welcome, {{ currentUser?.name || 'User' }}</h2>
+
+  <!-- Farmer / Admin View -->
+  <div *ngIf="role === 'farmer'" class="farmer-dashboard">
+    <h3>📈 Farm Statistics</h3>
+    <div class="stats-grid">
+      <div class="card">
+        <h3>Total Farmers</h3>
+        <p>{{ totalFarmers }}</p>
+      </div>
+      <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ totalProducts }}</p>
+      </div>
+      <div class="card">
+        <h3>Total Investment</h3>
+        <p>₹ {{ totalInvestment }}</p>
+      </div>
+    </div>
+
+    <h3>🌾 Agri-Services</h3>
+    <div class="actions-grid">
+      <div class="action-card" routerLink="/crop-advisory">
+        <h4>Crop Advisory</h4>
+        <p>Get weather updates & tips</p>
+      </div>
+      <div class="action-card" routerLink="/community-forum">
+        <h4>Community Forum</h4>
+        <p>Discuss with other farmers</p>
+      </div>
+      <div class="action-card" routerLink="/add-product">
+        <h4>Sell Produce</h4>
+        <p>List new crop for sale</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- User View -->
+  <div class="user-dashboard">
+    <!-- Always show or *ngIf="role === 'user'" depending on requirement. Showing always for now as 'profile' -->
+    <h3>📦 Your Orders</h3>
+    <div class="orders-list" *ngIf="orders.length > 0; else noOrders">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header">
+          <span>Order #{{ order.id }}</span>
+          <span class="date">{{ order.date | date }}</span>
+          <span class="status {{ order.status }}">{{ order.status }}</span>
+        </div>
+        <div class="order-items">
+          <div *ngFor="let item of order.items">
+            {{ item.name }} x{{ item.quantity || 1 }}
+          </div>
+        </div>
+        <div class="order-total">
+          Total: ₹ {{ order.total }}
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noOrders>
+      <p>No orders placed yet.</p>
+      <button routerLink="/product-gallery">Start Shopping</button>
+    </ng-template>
+  </div>
+</div>

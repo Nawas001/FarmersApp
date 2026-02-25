@@ -1,0 +1,88 @@
+<!-- ===== HOME PAGE ===== -->
+<div class="container">
+
+    <!-- Hero Section -->
+    <app-banner></app-banner>
+
+    <!-- Categories Section -->
+    <section class="card" id="categories">
+        <h2>{{ 'NAV.PRODUCTS' | translate }} by Category</h2>
+        <div class="category-grid">
+            <div class="category-item" routerLink="/product-gallery" [queryParams]="{category: 'seeds'}">
+                <div class="cat-icon">🌱</div>
+                <h3>Seeds</h3>
+            </div>
+            <div class="category-item" routerLink="/product-gallery" [queryParams]="{category: 'fertilizers'}">
+                <div class="cat-icon">🧪</div>
+                <h3>Fertilizers</h3>
+            </div>
+            <div class="category-item" routerLink="/product-gallery" [queryParams]="{category: 'equipment'}">
+                <div class="cat-icon">🚜</div>
+                <h3>Equipment</h3>
+            </div>
+            <div class="category-item" routerLink="/product-gallery" [queryParams]="{category: 'pesticides'}">
+                <div class="cat-icon">🦟</div>
+                <h3>Pesticides</h3>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Services Section -->
+    <section class="card" id="services">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Fresh Agricultural Products</li>
+            <li>No Middlemen</li>
+            <li>Direct WhatsApp Ordering</li>
+            <li>UPI Payment Support</li>
+        </ul>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="card" id="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-item">
+                <p>"Fresh vegetables directly from farmers! Very happy with the service."</p>
+                <h4>- Ramesh</h4>
+            </div>
+            <div class="testimonial-item">
+                <p>"Affordable fruits and transparent pricing. Loved it!"</p>
+                <h4>- Priya</h4>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Product Gallery Preview Section -->
+    <section class="card" id="gallery">
+        <h2>Product Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/vegetables.jpg" alt="Vegetables">
+                <h3>Fresh Vegetables</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/fruits.jpg" alt="Fruits">
+                <h3>Seasonal Fruits</h3>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/grains.jpg" alt="Grains">
+                <h3>Organic Grains</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="card" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@farmer2consumer.com</p>
+        <p>Phone: +91 9876543210</p>
+        <a href="https://wa.me/919876543210" target="_blank" class="btn">WhatsApp Us</a>
+    </section>
+
+</div>

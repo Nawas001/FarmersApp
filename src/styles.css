@@ -1,1 +1,289 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7f8;
+  /* light neutral background */
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #ffffff;
+  color: #9ff3a3;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 10px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.navbar a {
+  color: #9ff3a3;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.navbar a:hover {
+  background-color: #e0f2f1;
+  color: #1b5e20;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  color: #1b5e20;
+  margin-bottom: 20px;
+  font-size: 36px;
+}
+
+h2 {
+  color: #9ff3a3;
+  margin-bottom: 18px;
+  border-left: 5px solid #a5d6a7;
+  padding-left: 12px;
+  font-size: 24px;
+}
+
+h3 {
+  margin-bottom: 12px;
+  color: #388e3c;
+}
+
+/* ===== INPUTS ===== */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #66bb6a;
+  box-shadow: 0 0 8px rgba(102, 187, 106, 0.3);
+}
+
+/* ===== BUTTON ===== */
+button {
+  padding: 14px 25px;
+  border-radius: 25px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+table th {
+  background: #a5d6a7;
+  color: #1b5e20;
+  padding: 15px;
+  text-align: left;
+}
+
+table td {
+  padding: 14px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+table tr:hover {
+  background: #e8f5e9;
+  transition: 0.3s;
+}
+
+/* ===== ACTION BUTTONS ===== */
+table button {
+  /* background: #f44336; */
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+table button:hover {
+  /* background: #d32f2f; */
+}
+
+/* ===== HOME HERO ===== */
+.home-hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: #e8f5e9;
+  border-radius: 15px;
+}
+
+.home-hero h1 {
+  font-size: 42px;
+}
+
+.home-hero p {
+  font-size: 18px;
+  color: #555;
+  margin-top: 15px;
+}
+
+/* ===== SERVICES LIST ===== */
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 10px 0;
+  font-size: 16px;
+  color: #444;
+}
+
+/* ul li::before {
+  content: "✔ ";
+  color: #43a047;
+  font-weight: bold;
+} */
+
+/* ===== PAYMENT BOX ===== */
+.payment-box {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ===== DROPDOWN ===== */
+.navbar .dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #ffffff;
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  margin-top: 10px;
+  min-width: 200px;
+}
+
+.navbar .dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.navbar .dropdown-menu li a {
+  display: block;
+  padding: 10px 20px;
+  color: #9ff3a3;
+}
+
+.navbar .dropdown-menu li a:hover {
+  background: #e0f2f1;
+  border-radius: 8px;
+}
+
+/* Tick for dropdown */
+.navbar .dropdown-menu li a .tick {
+  color: #43a047;
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 20px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+}
+
+/* ===== SNACKBAR CUSTOMIZATION (MDC) ===== */
+.success-snackbar .mdc-snackbar__surface {
+  background-color: #2e7d32 !important;
+  border-radius: 8px !important;
+}
+
+.success-snackbar .mat-mdc-snack-bar-label {
+  color: white !important;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.success-snackbar .mat-mdc-snack-bar-action {
+  color: #ffeb3b !important;
+  font-weight: 700;
+}
+
+.success-snackbar .mat-simple-snackbar-action {
+  color: #ffeb3b !important;
+}

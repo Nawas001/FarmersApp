@@ -1,0 +1,76 @@
+<div class="container">
+    <div class="form-card">
+
+        <h2>🌾 Add Product</h2>
+
+        <!-- Farmer -->
+        <select [(ngModel)]="product.farmerId">
+            <option value="">Select Farmer</option>
+            <option *ngFor="let f of farmers" [value]="f.id">
+                {{ f.name }} – {{ f.location }}
+            </option>
+        </select>
+
+        <!-- Product Details -->
+        <input type="text" placeholder="Product Name" [(ngModel)]="product.name">
+
+        <!-- Category -->
+        <select [(ngModel)]="product.category">
+            <label for="">Select Category</label>
+            <option value="" disabled selected>Select Category</option>
+            <option *ngFor="let c of categories" [value]="c.name">
+                {{ c.name }}
+            </option>
+        </select>
+
+        <input type="number" placeholder="Price (₹)" [(ngModel)]="product.price">
+        <input type="number" placeholder="Quantity (kg)" [(ngModel)]="product.quantity">
+
+        <!-- IMAGE UPLOAD -->
+        <!-- Upload Button -->
+        <label class="upload-btn">
+            <span class="upload-icon">📷</span>
+            <span class="upload-text">
+                Upload Product Image
+                <small>PNG / JPG • Max 5MB</small>
+            </span>
+            <input type="file" accept="image/*" hidden (change)="onImageSelect($event)">
+        </label>
+
+        <!-- Image Table -->
+        <table class="image-table" *ngIf="uploadedImage">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ uploadedImage.name }}</td>
+                    <td class="actions">
+                        <button class="icon-btn" (click)="openPreview()">👁</button>
+                        <button class="icon-btn" (click)="downloadImage()">⬇</button>
+                        <button class="icon-btn danger" (click)="removeImage()">🗑</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- FULLSCREEN PREVIEW -->
+        <div class="image-overlay" *ngIf="imagePreview">
+            <div class="overlay-header">
+                <span>{{ uploadedImage?.name }}</span>
+                <button (click)="closePreview()">✖</button>
+            </div>
+
+            <div class="overlay-body">
+                <img [src]="imagePreview">
+            </div>
+        </div>
+
+
+        <button (click)="addProduct()">Add Product</button>
+
+    </div>
+</div>

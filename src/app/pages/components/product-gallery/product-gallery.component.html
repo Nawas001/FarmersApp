@@ -1,0 +1,53 @@
+<div class="gallery-container">
+  <!-- Sidebar Filters -->
+  <aside class="filters">
+    <h3>Filters</h3>
+    <div class="filter-group">
+      <h4>Category</h4>
+      <ul>
+        <li (click)="category = ''; applyFilters()" [class.active]="category === ''">All</li>
+        <li (click)="category = 'vegetables'; applyFilters()" [class.active]="category === 'vegetables'">Vegetables</li>
+        <li (click)="category = 'fruits'; applyFilters()" [class.active]="category === 'fruits'">Fruits</li>
+        <li (click)="category = 'seeds'; applyFilters()" [class.active]="category === 'seeds'">Seeds</li>
+        <li (click)="category = 'fertilizers'; applyFilters()" [class.active]="category === 'fertilizers'">Fertilizers
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="top-bar">
+      <h2>{{ filteredProducts.length }} Products Found</h2>
+      <div class="sort-box">
+        <label>Sort By:</label>
+        <select #sort (change)="onSortChange(sort.value)">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="gallery-grid" *ngIf="filteredProducts.length > 0; else noProducts">
+      <div class="product-card" *ngFor="let p of filteredProducts">
+        <div class="img-box" [routerLink]="['/product-details', p.id]" style="cursor: pointer">
+          <img [src]="p.image || 'assets/placeholder.png'" alt="{{ p.name }}">
+          <span class="price-tag">₹ {{ p.price }}</span>
+        </div>
+        <div class="content">
+          <h3 [routerLink]="['/product-details', p.id]" style="cursor: pointer">{{ p.name }}</h3>
+          <div class="rating">⭐ {{ p.rating || '4.0' }}</div>
+          <button class="cart-btn" (click)="addToCart(p)">Add to Cart</button>
+          <button class="buy-btn" [routerLink]="['/product-details', p.id]">View</button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noProducts>
+      <div class="no-products">
+        <h3>No products found matching your criteria.</h3>
+      </div>
+    </ng-template>
+  </main>
+</div>

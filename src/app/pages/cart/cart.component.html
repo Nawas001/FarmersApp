@@ -1,0 +1,43 @@
+<div class="cart-container">
+    <h2>Your Cart ({{ cartItems.length }} items)</h2>
+
+    <div class="cart-content" *ngIf="cartItems.length > 0; else emptyCart">
+        <div class="cart-list">
+            <div class="cart-item" *ngFor="let item of cartItems">
+                <img [src]="item.image || 'assets/placeholder.png'" alt="{{ item.name }}">
+                <div class="item-details">
+                    <h3>{{ item.name }}</h3>
+                    <p class="price">₹ {{ item.price }}</p>
+                </div>
+                <div class="qty-control">
+                    <button (click)="updateQuantity(item, -1)">
+                        <span class="qty-control-symbol">➖</span> <!-- Plus Icon -->
+                    </button>
+                    <span>{{ item.quantity || 1 }}</span>
+                    <button (click)="updateQuantity(item, 1)">
+                        <span class="qty-control-symbol">➕</span> <!-- Minus Icon -->
+                    </button>
+                </div>
+                <button class="remove-btn" (click)="removeItem(item)">🗑️</button>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Total</span>
+                <span class="total-price">₹ {{ total }}</span>
+            </div>
+            <button class="checkout-btn" routerLink="/buy-product">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <ng-template #emptyCart>
+        <div class="empty-cart">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-cart-2130356-1800917.png"
+                alt="Empty Cart">
+            <h3>Your cart is empty</h3>
+            <button routerLink="/product-gallery">Continue Shopping</button>
+        </div>
+    </ng-template>
+</div>

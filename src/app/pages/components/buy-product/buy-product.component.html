@@ -1,0 +1,68 @@
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  <div class="checkout-content">
+    <!-- Shipping Address -->
+    <div class="form-section">
+      <h3>Shipping Address</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input [(ngModel)]="address.name" placeholder="Enter Full Name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input [(ngModel)]="address.phone" placeholder="Enter Phone Number">
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <textarea [(ngModel)]="address.street" rows="3" placeholder="Street Address"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input [(ngModel)]="address.city" placeholder="City">
+        </div>
+        <div class="form-group">
+          <label>Zip Code</label>
+          <input [(ngModel)]="address.zip" placeholder="Zip Code">
+        </div>
+      </div>
+
+      <h3>Payment Method</h3>
+      <div class="payment-options">
+        <label class="radio-label">
+          <input type="radio" name="payment" value="cod" [(ngModel)]="paymentMethod">
+          Cash on Delivery (COD)
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="payment" value="upi" [(ngModel)]="paymentMethod">
+          UPI / Net Banking
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="payment" value="card" [(ngModel)]="paymentMethod">
+          Credit / Debit Card
+        </label>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-section">
+      <h3>Order Summary</h3>
+      <div class="items-list">
+        <div class="item" *ngFor="let item of items">
+          <span>{{ item.name }} (x{{ item.quantity || 1 }})</span>
+          <span>₹ {{ item.price * (item.quantity || 1) }}</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="total-row">
+        <span>Total Payable</span>
+        <span>₹ {{ total }}</span>
+      </div>
+
+      <button class="place-order-btn" (click)="placeOrder()">Place Order</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+{
+  "TITLE": "Farmer Market",
+  "NAV": {
+    "HOME": "Home",
+    "PRODUCTS": "Products",
+    "DASHBORADS": "Dashboards",
+    "CART": "Cart",
+    "LOGIN": "Login",
+    "PROFILE": "Profile"
+  },
+  "COMMON": {
+    "SEARCH": "Search products...",
+    "ADD_TO_CART": "Add to Cart",
+    "BUY_NOW": "Buy Now"
+  }
+}

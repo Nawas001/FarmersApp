@@ -1,0 +1,46 @@
+<nav class="navbar">
+    <div class="logo">
+        <a routerLink="/"><img src="assets/logo.png" alt="Farmer2Consumer Logo" class="logo-img"></a>
+        <!-- <span class="logo-text">{{ 'TITLE' | translate }}</span> -->
+    </div>
+
+    <div class="search-bar">
+        <input type="text" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()">
+        <button (click)="onSearch()"><span>🔍</span></button>
+    </div>
+
+    <ul class="nav-links">
+        <li><a routerLink="/" routerLinkActive="active-link"> <span>🏠</span>{{ 'NAV.HOME' | translate }}</a></li>
+        <li><a routerLink="/product-gallery" routerLinkActive="active-link"> <span>🥕</span>{{ 'NAV.PRODUCTS' | translate }}</a></li>
+        <li><a routerLink="/dashboard" routerLinkActive="active-link"> <span>📊</span>{{ 'NAV.DASHBORADS' | translate }}</a></li>
+
+        <!-- Farmer Tools Dropdown (Mock) -->
+        <li class="dropdown">
+            <a style="cursor: pointer"><span>🌾</span>Agri-Tools</a>
+            <ul class="dropdown-menu">
+                <li><a routerLink="/farmer-registration"> <span>👨‍🌾</span>Farmer Reg</a></li>
+                <li><a routerLink="/add-product"><span>➕</span>Add Product</a></li>
+            </ul>
+        </li>
+
+        <li><a routerLink="/cart" routerLinkActive="active-link"> <span>🛒</span>{{ 'NAV.CART' | translate }}</a></li>
+
+        <li class="lang-switcher">
+            <select #langSelect (change)="switchLang(langSelect.value)" [value]="currentLang">
+                <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.label }}</option>
+            </select>
+        </li>
+
+        <li *ngIf="!isLoggedIn">
+            <a routerLink="/login" class="login-btn"> <span>🔐</span>{{ 'NAV.LOGIN' | translate }}</a>
+        </li>
+        <li *ngIf="isLoggedIn" class="dropdown">
+            <a style="cursor: pointer"> <span>👤</span>Profile</a>
+            <ul class="dropdown-menu">
+                <!-- <li><a routerLink="/dashboard"> <span>📊</span>Dashboard</a></li> -->
+                <li><a (click)="logout()">Logout</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>

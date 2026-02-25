@@ -1,0 +1,18 @@
+<div class="banner-container">
+    <div class="slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+        <!-- Placeholder for image if not found, use a gradient or fallback -->
+        <!-- <div class="banner-image"
+            [style.backgroundImage]="'url(' + slide.image + '), linear-gradient(135deg, #a8e063 0%, #56ab2f 100%)'">
+        </div> -->
+        <div class="banner-content">
+            <h1>{{ slide.title }}</h1>
+            <p>{{ slide.subtitle }}</p>
+            <button class="shop-btn" (click)="gotToProducts()">Shop Now</button>
+        </div>
+    </div>
+
+    <div class="indicators">
+        <span *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide"
+            (click)="currentSlide = i"></span>
+    </div>
+</div>

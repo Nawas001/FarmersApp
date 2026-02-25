@@ -1,0 +1,44 @@
+<div class="container">
+
+  <div class="card">
+    <h2>Farmer Information</h2>
+
+    <input [(ngModel)]="farmer.name" placeholder="Farmer Name">
+    <input [(ngModel)]="farmer.land" placeholder="Land">
+    <input [(ngModel)]="farmer.location" placeholder="Location">
+    <input [(ngModel)]="farmer.phone" placeholder="Phone">
+
+    <br>
+    <button (click)="addFarmer()">Add</button>
+  </div>
+
+  <div class="card">
+    <h2>Farmers List</h2>
+
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Product</th>
+        <th>Location</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let f of farmers">
+        <td>{{f.name}}</td>
+        <td>{{f.product}}</td>
+        <td>{{f.location}}</td>
+        <td>
+          <button (click)="deleteFarmer(f.id)">Delete</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Payment & Order</h2>
+    <a href="upi://pay?pa=farmer@upi&pn=Farmer&am=500">
+      <button>Pay via UPI</button>
+    </a>&nbsp;
+    <button (click)="whatsapp()">Order via WhatsApp</button>
+  </div>
+
+</div>

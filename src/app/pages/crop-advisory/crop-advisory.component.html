@@ -1,0 +1,33 @@
+<div class="advisory-container">
+    <h2>🌤️ Crop Advisory & Weather</h2>
+
+    <div class="weather-card">
+        <h3>Current Weather (Mock)</h3>
+        <div class="weather-info">
+            <div class="weather-item">
+                <span class="icon">🌡️</span>
+                <span>{{ weather.temp }}</span>
+            </div>
+            <div class="weather-item">
+                <span class="icon">☁️</span>
+                <span>{{ weather.condition }}</span>
+            </div>
+            <div class="weather-item">
+                <span class="icon">💧</span>
+                <span>{{ weather.humidity }} Humidity</span>
+            </div>
+            <div class="weather-item">
+                <span class="icon">🌬️</span>
+                <span>{{ weather.wind }} Wind</span>
+            </div>
+        </div>
+    </div>
+
+    <h3>📢 Farming Tips</h3>
+    <div class="tips-list">
+        <div class="tip-card" *ngFor="let tip of tips">
+            <h4>{{ tip.title }}</h4>
+            <p>{{ tip.content }}</p>
+        </div>
+    </div>
+</div>

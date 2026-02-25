@@ -1,0 +1,233 @@
+/* =======================
+   CLEAN SIMPLE NAVBAR CSS
+   (HTML & LOGIC UNCHANGED)
+======================= */
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 60px;        /* visible & balanced */
+  width: auto;         /* prevent distortion */
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .logo-img {
+    height: 45px;  /* mobile friendly */
+  }
+}
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 4px 14px;
+  width: 280px;
+  height: 32px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  font-size: 14px;
+  margin-top: 15px
+}
+
+.search-bar button {
+  /* border: none; */
+  background: transparent;
+  cursor: pointer;
+  /* font-size: 14px;
+  color: #555; */
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+/* CLEAN UNDERLINE (NO TICK / NO ARROW) */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: #1b5e20;
+  transition: width 0.25s ease;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active-link::after {
+  width: 100%;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active-link {
+  color: #1b5e20;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  /* Position directly below */
+  right: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 6px 0;
+  z-index: 10000;
+  margin-top: 10px;
+  /* Slight visual separation */
+}
+
+/* Invisible bridge to prevent mouse getting lost in the gap */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  /* Cover the gap */
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #333;
+}
+
+.dropdown-menu li a:hover {
+  background: #f5f5f5;
+  color: #1b5e20;
+}
+
+/* LANGUAGE SELECT */
+.lang-switcher select {
+  border: 1px solid #d0d5dd;
+  border-radius: 18px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fff;
+  color: #344054;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  margin-top:23px;
+}
+
+/* hover */
+.lang-switcher select:hover {
+  border-color: #98a2b3;
+}
+
+/* focus */
+.lang-switcher select:focus {
+  border-color: #4caf50;   /* green – agri vibe 🌱 */
+   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.15);
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  border: 1px solid #1b5e20;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1b5e20 !important;
+  background: transparent !important;
+  transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #1b5e20 !important;
+  color: #ffffff !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .search-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px;
+    justify-content: center;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+
+  .nav-links {
+    gap: 16px;
+    justify-content: center;
+  }
+}
